@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer utilities {
+  .glow {
+    position: relative; /* Ensure glow doesn't interfere with layout */
+    border-radius: 9999px; /* Fully rounded border */
+    padding: 12px; /* Increase padding for a thicker glow effect */
+    
+    /* Gradient border to give the colorful effect */
+    border: 4px solid transparent; /* Transparent border */
+    background: linear-gradient(45deg, #ff007a, #0099ff, #00ffcc); /* Colorful gradient for the border */
+    background-clip: padding-box; /* Ensures the gradient is applied only to the border, not the content */
+    
+    box-shadow: 
+      0 0 30px rgba(34, 197, 94, 1), 
+      0 0 60px rgba(34, 197, 94, 0.9), 
+      0 0 90px rgba(34, 197, 94, 0.8), 
+      0 0 120px rgba(34, 197, 94, 0.7); /* Added an extra layer for a brighter glow */
+    animation: pulseGlow 1.5s infinite alternate;
+
+    /* Text-specific gradient */
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent; /* Makes the text shine through the gradient */
+  }
+
+  @keyframes pulseGlow {
+    from {
+      box-shadow: 
+        0 0 30px rgba(34, 197, 94, 1), 
+        0 0 60px rgba(34, 197, 94, 0.9), 
+        0 0 90px rgba(34, 197, 94, 0.8), 
+        0 0 120px rgba(34, 197, 94, 0.7);
+    }
+    to {
+      box-shadow: 
+        0 0 50px rgba(255, 0, 122, 1), 
+        0 0 80px rgba(0, 153, 255, 1), 
+        0 0 120px rgba(0, 255, 204, 0.9), 
+        0 0 160px rgba(255, 255, 0, 0.8); /* Even brighter for the peak intensity */
+    }
+  }
+}
